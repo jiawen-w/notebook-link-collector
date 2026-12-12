@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM 左侧链接一键收集",
+  "version": "1.2.0",
+  "description": "在 Google Notebook (NotebookLM) 左侧「来源」栏添加一键收集按钮，支持智能去重、自动补全文章页标题，并一键复制纯链接或带序号 Markdown。",
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://notebook.google.com/*",
+        "https://notebooklm.google.com/*"
+      ],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://notebook.google.com/*",
+        "https://notebooklm.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
